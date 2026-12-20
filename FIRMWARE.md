@@ -1,10 +1,25 @@
 # FIRMWARE.md — FT-270R / FT-277R
 
-## Status: unknown
+## Status: unknown. Last probed **2026-12-19** — nothing changed.
 
 Nothing verified yet. These are ~2007-era Yaesu handhelds; there is **no known
 user-flashable firmware path** and no public firmware images. Assume the MCU
 firmware is factory-only unless proven otherwise.
+
+⚠️ **The 2026-12-19 probe was inconclusive, not negative.** Several yaesu.com
+product/files URLs were tried and all returned 404 from our environment; only the
+site root resolved, and it returned a contact block rather than any product
+index. Yaesu's archived-product file pages are ColdFusion with per-product
+`encProdID` tokens that cannot be guessed, so **this is a failure to reach the
+source, not evidence that no file exists.** Do not promote this to "confirmed no
+firmware" on the strength of it.
+
+To actually close this out, one of:
+- a human opening yaesu.com in a browser, navigating Archived Products → FT-270R,
+  and reading the Files tab;
+- the FT-270R Technical Supplement, which would say whether the MCU is socketed
+  or ISP-programmable at all;
+- a dealer/service answer.
 
 ## TODO
 
@@ -23,6 +38,14 @@ firmware is factory-only unless proven otherwise.
       driver's `valid_bands` (137–174 / 420–470 MHz), which is only the upper
       bound the programming path will accept.
 - [ ] Whether any authorized-dealer firmware update ever existed
+      (blocked on reaching yaesu.com — see the probe note above)
+
+## Probe log
+
+| Date | Result |
+|---|---|
+| 2026-09-13 | Repo created; firmware status recorded as unknown. |
+| 2026-12-19 | Re-probe attempted during the `-info` repo refresh. yaesu.com product/files pages unreachable (404s); **no new information, status unchanged.** Recorded so the next pass does not repeat the same dead end from the same angle. |
 
 ## Rules
 
